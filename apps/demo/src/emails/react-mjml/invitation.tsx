@@ -1,5 +1,5 @@
 import { MjmlColumn, MjmlSection, MjmlText } from '@faire/mjml-react';
-import type { OrganizationInvitationContext } from 'better-email';
+import type { OrganizationInvitationContext } from '@nuntly/better-email';
 
 import { MjmlFooter } from './components/mjml-footer';
 import { MjmlHeader } from './components/mjml-header';

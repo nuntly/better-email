@@ -1,5 +1,5 @@
 import { MjmlColumn, MjmlSection, MjmlText } from '@faire/mjml-react';
-import type { DeleteAccountVerificationContext } from 'better-email';
+import type { DeleteAccountVerificationContext } from '@nuntly/better-email';
 
 import { MjmlEmailButton } from './components/mjml-button';
 import { MjmlFooter } from './components/mjml-footer';

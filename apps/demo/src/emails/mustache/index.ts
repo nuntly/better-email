@@ -1,4 +1,4 @@
-import type { MustacheRendererOptions } from 'better-email';
+import type { MustacheRendererOptions } from '@nuntly/better-email';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

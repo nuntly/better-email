@@ -1,5 +1,5 @@
 import { Section, Text } from '@react-email/components';
-import type { DeleteAccountVerificationContext } from 'better-email';
+import type { DeleteAccountVerificationContext } from '@nuntly/better-email';
 
 import { EmailButton } from './components/email-button';
 import { EmailFooter } from './components/email-footer';

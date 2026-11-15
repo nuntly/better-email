@@ -1,4 +1,4 @@
-import type { VerificationOTPContext } from 'better-email';
+import type { VerificationOTPContext } from '@nuntly/better-email';
 
 import { EmailCode } from './components/email-code';
 import { EmailFooter } from './components/email-footer';

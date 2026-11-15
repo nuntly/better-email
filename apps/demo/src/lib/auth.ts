@@ -2,7 +2,7 @@ import { render } from '@react-email/render';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { emailOTP, magicLink, organization, twoFactor } from 'better-auth/plugins';
-import { betterEmail, DefaultTemplateRenderer, NuntlyProvider, ReactEmailRenderer } from 'better-email';
+import { betterEmail, DefaultTemplateRenderer, NuntlyProvider, ReactEmailRenderer } from '@nuntly/better-email';
 import { createElement } from 'react';
 import { db } from './db';
 import { env } from './env';
@@ -50,7 +50,7 @@ const email = betterEmail({
   }),
   // Alternative 1: use MustacheRenderer with .mustache templates
   // import Mustache from 'mustache';
-  // import { MustacheRenderer } from 'better-email';
+  // import { MustacheRenderer } from '@nuntly/better-email';
   // import { mustacheTemplates } from '@/emails/mustache';
   // templateRenderer: new MustacheRenderer({
   //   render: (template, data) => Mustache.render(template, data),
@@ -60,7 +60,7 @@ const email = betterEmail({
 
   // Alternative 2: use ReactMJMLRenderer with @faire/mjml-react templates
   // import { render } from '@faire/mjml-react/utils/render';
-  // import { ReactMJMLRenderer } from 'better-email';
+  // import { ReactMJMLRenderer } from '@nuntly/better-email';
   // import VerificationMjml from '@/emails/react-mjml/verification';
   // import ResetPasswordMjml from '@/emails/react-mjml/reset-password';
   // import MagicLinkMjml from '@/emails/react-mjml/magic-link';

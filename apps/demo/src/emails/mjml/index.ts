@@ -1,4 +1,4 @@
-import type { EmailContextFor } from 'better-email';
+import type { EmailContextFor } from '@nuntly/better-email';
 
 const FONT_STACK = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 

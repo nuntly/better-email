@@ -1,4 +1,4 @@
-import type { ChangeEmailVerificationContext } from 'better-email';
+import type { ChangeEmailVerificationContext } from '@nuntly/better-email';
 
 import { EmailButton } from './components/email-button';
 import { EmailFooter } from './components/email-footer';

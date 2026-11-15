@@ -1,5 +1,5 @@
 import { MjmlColumn, MjmlSection, MjmlText } from '@faire/mjml-react';
-import type { VerificationOTPContext } from 'better-email';
+import type { VerificationOTPContext } from '@nuntly/better-email';
 
 import { MjmlCode } from './components/mjml-code';
 import { MjmlFooter } from './components/mjml-footer';
