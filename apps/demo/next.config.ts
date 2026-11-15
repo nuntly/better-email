@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  transpilePackages: ['@repo/better-email'],
+  transpilePackages: ['@nuntly/better-email'],
 };
 
 export default nextConfig;

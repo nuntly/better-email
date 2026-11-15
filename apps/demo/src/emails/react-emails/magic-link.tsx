@@ -1,4 +1,4 @@
-import type { MagicLinkContext } from 'better-email';
+import type { MagicLinkContext } from '@nuntly/better-email';
 
 import { EmailButton } from './components/email-button';
 import { EmailFooter } from './components/email-footer';

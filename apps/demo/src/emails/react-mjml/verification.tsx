@@ -1,5 +1,5 @@
 import { MjmlColumn, MjmlSection, MjmlText } from '@faire/mjml-react';
-import type { VerificationEmailContext } from 'better-email';
+import type { VerificationEmailContext } from '@nuntly/better-email';
 
 import { MjmlEmailButton } from './components/mjml-button';
 import { MjmlFooter } from './components/mjml-footer';

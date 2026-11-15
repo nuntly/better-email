@@ -1,4 +1,4 @@
-import type { TwoFactorOTPContext } from 'better-email';
+import type { TwoFactorOTPContext } from '@nuntly/better-email';
 
 import { EmailCode } from './components/email-code';
 import { EmailFooter } from './components/email-footer';

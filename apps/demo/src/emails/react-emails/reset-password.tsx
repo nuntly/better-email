@@ -1,4 +1,4 @@
-import type { ResetPasswordContext } from 'better-email';
+import type { ResetPasswordContext } from '@nuntly/better-email';
 
 import { EmailButton } from './components/email-button';
 import { EmailFooter } from './components/email-footer';

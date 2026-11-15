@@ -1,5 +1,5 @@
 import { Section, Text } from '@react-email/components';
-import type { OrganizationInvitationContext } from 'better-email';
+import type { OrganizationInvitationContext } from '@nuntly/better-email';
 
 import { EmailFooter } from './components/email-footer';
 import { EmailHeader } from './components/email-header';

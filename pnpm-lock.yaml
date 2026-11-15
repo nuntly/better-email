@@ -13,6 +13,9 @@ importers:
       '@faire/mjml-react':
         specifier: ^3.5.3
         version: 3.5.3(mjml@4.18.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      '@nuntly/better-email':
+        specifier: workspace:*
+        version: link:../../packages/better-email
       '@react-email/components':
         specifier: ^0.0.36
         version: 0.0.36(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -22,9 +25,6 @@ importers:
       better-auth:
         specifier: ~1.4.18
         version: 1.4.18(better-sqlite3@12.6.2)(drizzle-kit@0.31.9)(drizzle-orm@0.45.1(@types/better-sqlite3@7.6.13)(better-sqlite3@12.6.2)(kysely@0.28.11))(next@15.5.12(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(vitest@2.1.9(@types/node@22.19.11)(lightningcss@1.30.2))
-      better-email:
-        specifier: workspace:*
-        version: link:../../packages/better-email
       better-sqlite3:
         specifier: ~12.6.2
         version: 12.6.2
