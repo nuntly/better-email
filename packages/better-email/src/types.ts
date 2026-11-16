@@ -73,7 +73,7 @@ export interface VerificationOTPContext {
   type: 'verification-otp';
   email: string;
   otp: string;
-  otpType: 'sign-in' | 'email-verification' | 'forget-password';
+  otpType: 'sign-in' | 'email-verification' | 'forget-password' | 'change-email';
 }
 
 export interface OrganizationInvitationContext {

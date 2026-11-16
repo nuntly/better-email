@@ -48,6 +48,13 @@ export class DefaultTemplateRenderer implements EmailTemplateRenderer {
         };
 
       case 'verification-otp':
+        if (context.otpType === 'change-email') {
+          return {
+            subject: 'Confirm your email change',
+            html: `<p>Your code to confirm your email change is: <strong>${escapeHtml(context.otp)}</strong></p>`,
+            text: `Your code to confirm your email change is: ${context.otp}`,
+          };
+        }
         return {
           subject: 'Your verification code',
           html: `<p>Your verification code is: <strong>${escapeHtml(context.otp)}</strong></p>`,
