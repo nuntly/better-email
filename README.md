@@ -29,14 +29,16 @@ This separation means you can mix and match freely: use Postmark for delivery wi
 ### 1. Install
 
 ```bash
-npm install @nuntly/better-email
+npm install @nuntly/better-email @nuntly/sdk
 # or
-pnpm add @nuntly/better-email
+pnpm add @nuntly/better-email @nuntly/sdk
 # or
-yarn add @nuntly/better-email
+yarn add @nuntly/better-email @nuntly/sdk
 # or
-bun add @nuntly/better-email
+bun add @nuntly/better-email @nuntly/sdk
 ```
+
+`@nuntly/sdk` is only needed by `NuntlyProvider`, the default provider. Skip it if you send with another provider.
 
 ### 2. Pick a provider
 
@@ -54,7 +56,7 @@ import { betterAuth } from 'better-auth';
 import { organization, twoFactor } from 'better-auth/plugins';
 import { magicLink } from 'better-auth/plugins/magic-link';
 import { emailOTP } from 'better-auth/plugins/email-otp';
-import { betterEmail, NuntlyProvider, DefaultTemplateRenderer } from '@repo/better-email';
+import { betterEmail, NuntlyProvider, DefaultTemplateRenderer } from '@nuntly/better-email';
 
 const email = betterEmail({
   provider: new NuntlyProvider({
@@ -85,7 +87,7 @@ export const auth = betterAuth({
   user: {
     changeEmail: {
       enabled: true,
-      sendChangeEmailVerification: email.helpers.changeEmail,
+      sendChangeEmailConfirmation: email.helpers.changeEmail,
     },
     deleteUser: {
       enabled: true,
@@ -95,7 +97,9 @@ export const auth = betterAuth({
   plugins: [
     email,
     twoFactor({
-      sendOTP: email.helpers.twoFactor,
+      otpOptions: {
+        sendOTP: email.helpers.twoFactor,
+      },
     }),
     organization({
       sendInvitationEmail: email.helpers.invitation,
@@ -109,6 +113,8 @@ export const auth = betterAuth({
   ],
 });
 ```
+
+This setup targets Better Auth 1.4 and later. On Better Auth 1.3, the change email option is named `sendChangeEmailVerification`.
 
 ### 5. Export the auth handler (Next.js 16 App Router)
 
@@ -136,16 +142,18 @@ Switching provider never requires changes to your templates. You can use a built
 
 ### NuntlyProvider (default)
 
-Sends emails via the Nuntly REST API. No external dependencies.
+Sends emails with the official [`@nuntly/sdk`](https://www.npmjs.com/package/@nuntly/sdk). Requires `@nuntly/sdk`, an optional peer dependency of the plugin. The SDK retries transient failures (rate limits, server errors, network errors and timeouts) and reuses one idempotency key across the retries of a send, so a retried email is delivered once.
 
 ```typescript
-import { NuntlyProvider } from '@repo/better-email';
+import { NuntlyProvider } from '@nuntly/better-email';
 
 const provider = new NuntlyProvider({
   apiKey: process.env.NUNTLY_API_KEY!,
   from: 'noreply@yourdomain.com',
   // Optional: defaults to https://api.nuntly.com
   baseUrl: 'https://api.nuntly.com',
+  // Optional: timeout of each attempt in milliseconds, defaults to 30000
+  timeout: 30_000,
 });
 ```
 
@@ -154,13 +162,16 @@ const provider = new NuntlyProvider({
 | `apiKey`  | `string` | Yes      | Your Nuntly API key.                                |
 | `from`    | `string` | Yes      | Sender email address.                               |
 | `baseUrl` | `string` | No       | API base URL. Defaults to `https://api.nuntly.com`. |
+| `timeout` | `number` | No       | Timeout of each attempt in ms. Defaults to `30000`. |
+
+A failed send rejects with the SDK error classes (`APIError` and its subclasses, which carry the HTTP status and the error code), so `onSendError` receives them.
 
 ### SESProvider
 
 Sends emails via AWS SES v2. Requires `@aws-sdk/client-sesv2`. The provider handles building the full SES payload internally.
 
 ```typescript
-import { SESProvider } from '@repo/better-email';
+import { SESProvider } from '@nuntly/better-email';
 import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2';
 
 const provider = new SESProvider({
@@ -183,7 +194,7 @@ const provider = new SESProvider({
 Sends emails via the Resend REST API. No external dependencies.
 
 ```typescript
-import { ResendProvider } from '@repo/better-email';
+import { ResendProvider } from '@nuntly/better-email';
 
 const provider = new ResendProvider({
   apiKey: process.env.RESEND_API_KEY!,
@@ -202,7 +213,7 @@ const provider = new ResendProvider({
 Sends emails via the Postmark REST API. No external dependencies.
 
 ```typescript
-import { PostmarkProvider } from '@repo/better-email';
+import { PostmarkProvider } from '@nuntly/better-email';
 
 const provider = new PostmarkProvider({
   serverToken: process.env.POSTMARK_SERVER_TOKEN!,
@@ -223,7 +234,7 @@ const provider = new PostmarkProvider({
 Sends emails via the Mailgun REST API. No external dependencies.
 
 ```typescript
-import { MailgunProvider } from '@repo/better-email';
+import { MailgunProvider } from '@nuntly/better-email';
 
 const provider = new MailgunProvider({
   apiKey: process.env.MAILGUN_API_KEY!,
@@ -246,7 +257,7 @@ const provider = new MailgunProvider({
 Sends emails via SMTP using a nodemailer transporter. Requires `nodemailer`. The provider handles message formatting internally.
 
 ```typescript
-import { SMTPProvider } from '@repo/better-email';
+import { SMTPProvider } from '@nuntly/better-email';
 import nodemailer from 'nodemailer';
 
 const provider = new SMTPProvider({
@@ -269,7 +280,7 @@ const provider = new SMTPProvider({
 Logs emails to the console instead of sending them. Useful for development and testing.
 
 ```typescript
-import { ConsoleProvider } from '@repo/better-email';
+import { ConsoleProvider } from '@nuntly/better-email';
 
 const provider = new ConsoleProvider();
 ```
@@ -279,7 +290,7 @@ const provider = new ConsoleProvider();
 Implement the `EmailProvider` interface for any email service:
 
 ```typescript
-import type { EmailProvider, EmailMessage } from '@repo/better-email';
+import type { EmailProvider, EmailMessage } from '@nuntly/better-email';
 
 const customProvider: EmailProvider = {
   async send(message: EmailMessage) {
@@ -312,7 +323,7 @@ Switching renderer never requires changes to your transport config. The `render`
 Renders minimal plain HTML for all 8 email types. No dependencies required. Useful for prototyping and testing.
 
 ```typescript
-import { DefaultTemplateRenderer } from '@repo/better-email';
+import { DefaultTemplateRenderer } from '@nuntly/better-email';
 
 const renderer = new DefaultTemplateRenderer();
 ```
@@ -324,7 +335,7 @@ Renders templates built with [React MJML](https://github.com/Faire/mjml-react) c
 **Automatic plain text generation:** The renderer automatically converts the HTML output to plain text, preserving links, line breaks, and basic formatting.
 
 ```typescript
-import { ReactMJMLRenderer } from '@repo/better-email';
+import { ReactMJMLRenderer } from '@nuntly/better-email';
 import { render } from '@faire/mjml-react';
 import { createElement } from 'react';
 import VerificationEmail from './emails/verification-mjml';
@@ -349,7 +360,7 @@ Each template component uses `@faire/mjml-react` MJML components and receives th
 ```tsx
 // emails/verification-mjml.tsx
 import { Mjml, MjmlBody, MjmlSection, MjmlColumn, MjmlText } from '@faire/mjml-react';
-import type { EmailProps } from '@repo/better-email';
+import type { EmailProps } from '@nuntly/better-email';
 
 export default function VerificationEmail({ user, url }: EmailProps<'verification-email'>) {
   return (
@@ -384,7 +395,7 @@ Renders templates built with [React Email](https://react.email) components. Requ
 **Automatic plain text generation:** The renderer automatically generates plain text versions of emails using `{ plainText: true }` option. You can optionally provide a custom `renderPlainText` function for more control.
 
 ```typescript
-import { ReactEmailRenderer } from '@repo/better-email';
+import { ReactEmailRenderer } from '@nuntly/better-email';
 import { render } from '@react-email/render';
 import { createElement } from 'react';
 import VerificationEmail from './emails/verification';
@@ -411,7 +422,7 @@ Each template component receives the typed context as props. Use the `EmailProps
 ```tsx
 // emails/verification.tsx
 import { Html, Head, Body, Text, Link } from '@react-email/components';
-import type { EmailProps } from '@repo/better-email';
+import type { EmailProps } from '@nuntly/better-email';
 
 export default function VerificationEmail({ user, url }: EmailProps<'verification-email'>) {
   return (
@@ -441,7 +452,7 @@ export default function VerificationEmail({ user, url }: EmailProps<'verificatio
 Renders templates written in [MJML](https://mjml.io) markup. Requires the `mjml` package.
 
 ```typescript
-import { MJMLRenderer } from '@repo/better-email';
+import { MJMLRenderer } from '@nuntly/better-email';
 import mjml2html from 'mjml';
 
 const renderer = new MJMLRenderer({
@@ -542,7 +553,7 @@ const renderer = new MJMLRenderer({
 Renders templates using [Mustache](https://mustache.github.io/) templating syntax. Requires the `mustache` package.
 
 ```typescript
-import { MustacheRenderer } from '@repo/better-email';
+import { MustacheRenderer } from '@nuntly/better-email';
 import Mustache from 'mustache';
 
 const renderer = new MustacheRenderer({
@@ -619,7 +630,7 @@ The `MustacheRenderer` automatically passes the full context to `Mustache.render
 Implement the `EmailTemplateRenderer` interface:
 
 ```typescript
-import type { EmailTemplateRenderer, EmailContext, RenderedEmail } from '@repo/better-email';
+import type { EmailTemplateRenderer, EmailContext, RenderedEmail } from '@nuntly/better-email';
 
 const customRenderer: EmailTemplateRenderer = {
   async render(context: EmailContext): Promise<RenderedEmail> {
@@ -647,7 +658,7 @@ The `never` check ensures TypeScript reports a compile-time error if a new email
 All built-in renderers accept an optional `fallback` renderer. If a template is not found for an email type, the fallback is used instead. This lets you use React Email for your main templates while the `DefaultTemplateRenderer` covers any types you haven't customized yet:
 
 ```typescript
-import { ReactEmailRenderer, DefaultTemplateRenderer } from '@repo/better-email';
+import { ReactEmailRenderer, DefaultTemplateRenderer } from '@nuntly/better-email';
 
 const renderer = new ReactEmailRenderer({
   render: (element, options) => render(element, options),
@@ -685,12 +696,12 @@ The plugin exposes pre-configured helpers via `email.helpers.*`. Each helper is 
 
 | Helper                  | Plugin         | Plugin option                                   |
 | ----------------------- | -------------- | ----------------------------------------------- |
-| `helpers.changeEmail`   | core           | `user.changeEmail.sendChangeEmailVerification`  |
+| `helpers.changeEmail`   | core           | `user.changeEmail.sendChangeEmailConfirmation`  |
 | `helpers.deleteAccount` | core           | `user.deleteUser.sendDeleteAccountVerification` |
 | `helpers.magicLink`     | `magicLink`    | `sendMagicLink`                                 |
 | `helpers.otp`           | `emailOTP`     | `sendVerificationOTP`                           |
 | `helpers.invitation`    | `organization` | `sendInvitationEmail`                           |
-| `helpers.twoFactor`     | `twoFactor`    | `sendOTP`                                       |
+| `helpers.twoFactor`     | `twoFactor`    | `otpOptions.sendOTP`                            |
 
 The standalone factory functions (`betterEmailMagicLink`, `betterEmailOTP`, etc.) are still exported for cases where you need to create helpers with different options.
 

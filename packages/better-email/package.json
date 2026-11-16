@@ -37,6 +37,7 @@
     "dev": "unbuild --watch",
     "test": "vitest",
     "typecheck": "tsc --project tsconfig.json --noEmit",
+    "typecheck:readme": "node scripts/check-readme-snippet.mjs",
     "prepack": "cp ../../README.md . && cp ../../LICENSE .",
     "postpack": "rm -f README.md LICENSE"
   },
@@ -58,7 +59,9 @@
   },
   "devDependencies": {
     "@nuntly/sdk": "^2.0.0",
+    "@types/node": "^22.19.11",
     "@vitest/coverage-v8": "^2.0.0",
+    "better-auth": "~1.7.25",
     "rimraf": "~6.1.2",
     "typescript": "~5.9.3",
     "unbuild": "3.6.1",
