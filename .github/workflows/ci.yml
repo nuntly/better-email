@@ -71,3 +71,34 @@ jobs:
           ENABLE_EMAIL_OTP: 'true'
           NEXT_PUBLIC_ENABLE_MAGIC_LINK: 'true'
           NEXT_PUBLIC_ENABLE_EMAIL_OTP: 'true'
+
+  readme-snippet:
+    name: README snippet (better-auth ${{ matrix.better-auth }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        better-auth: ['1.6', '1.7']
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install better-auth ${{ matrix.better-auth }}
+        run: pnpm --filter better-email add -D better-auth@~${{ matrix.better-auth }}.0
+
+      - name: Typecheck the README snippet
+        run: pnpm --filter better-email typecheck:readme
