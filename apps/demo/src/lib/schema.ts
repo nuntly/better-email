@@ -95,3 +95,17 @@ export const invitation = sqliteTable('invitation', {
     .notNull()
     .references(() => user.id),
 });
+
+// ── Two-factor plugin table ──
+
+export const twoFactor = sqliteTable('twoFactor', {
+  id: text('id').primaryKey(),
+  secret: text('secret').notNull(),
+  backupCodes: text('backupCodes').notNull(),
+  userId: text('userId')
+    .notNull()
+    .references(() => user.id, { onDelete: 'cascade' }),
+  verified: integer('verified', { mode: 'boolean' }).default(true),
+  failedVerificationCount: integer('failedVerificationCount').default(0),
+  lockedUntil: integer('lockedUntil', { mode: 'timestamp' }),
+});

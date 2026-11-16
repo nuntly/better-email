@@ -19,30 +19,31 @@
   },
   "dependencies": {
     "@faire/mjml-react": "^3.5.3",
+    "@nuntly/better-email": "workspace:*",
+    "@nuntly/sdk": "^2.0.0",
     "@react-email/components": "^0.0.36",
     "@react-email/render": "^1.0.4",
-    "better-auth": "~1.4.18",
+    "better-auth": "~1.7.25",
     "better-sqlite3": "~12.6.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "drizzle-orm": "~0.45.1",
+    "drizzle-orm": "~0.45.4",
     "lucide-react": "^0.475.0",
     "mustache": "^4.2.0",
-    "next": "^15.3.3",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "sonner": "^2.0.3",
-    "tailwind-merge": "^3.0.2",
-    "@nuntly/better-email": "workspace:*"
+    "tailwind-merge": "^3.0.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.8",
     "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^22.15.21",
-    "@types/react": "^19.1.4",
-    "@types/react-dom": "^19.1.5",
-    "drizzle-kit": "~0.31.9",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "~0.31.11",
     "tailwindcss": "^4.1.8",
-    "typescript": "^5.8.3"
+    "typescript": "~5.9.3"
   }
 }

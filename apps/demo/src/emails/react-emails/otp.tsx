@@ -11,12 +11,14 @@ const otpTypeHeadings: Record<VerificationOTPContext['otpType'], string> = {
   'sign-in': 'Your sign-in code',
   'email-verification': 'Verify your email',
   'forget-password': 'Your password reset code',
+  'change-email': 'Confirm your email change',
 };
 
 const otpTypeDescriptions: Record<VerificationOTPContext['otpType'], string> = {
   'sign-in': 'Enter the code below to sign in to your account.',
   'email-verification': 'Enter the code below to verify your email address.',
   'forget-password': 'Enter the code below to reset your password.',
+  'change-email': 'Enter the code below to confirm your new email address.',
 };
 
 export default function OTPEmail({ email, otp, otpType }: VerificationOTPContext) {

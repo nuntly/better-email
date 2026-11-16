@@ -109,19 +109,17 @@ export const auth = betterAuth({
     email,
     twoFactor({
       otpOptions: {
-        sendOTP: async ({ user, otp }) => {
-          await email.helpers.twoFactor({ user, otp });
-        },
+        sendOTP: email.helpers.twoFactor,
       },
     }),
     organization({ sendInvitationEmail: email.helpers.invitation }),
     ...(env.ENABLE_MAGIC_LINK ? [magicLink({ sendMagicLink: email.helpers.magicLink })] : []),
-    ...(env.ENABLE_EMAIL_OTP ? [emailOTP({ sendVerificationOTP: email.helpers.otp })] : []),
+    ...(env.ENABLE_EMAIL_OTP ? [emailOTP({ sendVerificationOTP: email.helpers.otp, changeEmail: { enabled: true } })] : []),
   ],
   user: {
     changeEmail: {
       enabled: true,
-      sendChangeEmailVerification: email.helpers.changeEmail,
+      sendChangeEmailConfirmation: email.helpers.changeEmail,
     },
     deleteUser: {
       enabled: true,

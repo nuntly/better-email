@@ -1,6 +1,6 @@
 # Better Email Demo
 
-A working demo app showing how to integrate `@repo/better-email` with [Better Auth](https://www.better-auth.com/).
+A working demo app showing how to integrate `@nuntly/better-email` with [Better Auth](https://www.better-auth.com/).
 
 It wires up all 8 email types (verification, reset password, magic link, OTP, organization invitation, change email, delete account, two-factor OTP) using React Email templates and the Nuntly provider.
 

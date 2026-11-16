@@ -148,11 +148,13 @@ export const mjmlTemplates = {
       'sign-in': 'Your sign-in code',
       'email-verification': 'Verify your email',
       'forget-password': 'Your password reset code',
+      'change-email': 'Confirm your email change',
     };
     const descriptions: Record<string, string> = {
       'sign-in': 'Enter the code below to sign in to your account.',
       'email-verification': 'Enter the code below to verify your email address.',
       'forget-password': 'Enter the code below to reset your password.',
+      'change-email': 'Enter the code below to confirm your new email address.',
     };
     const heading = headings[ctx.otpType] || 'Your verification code';
     const description = descriptions[ctx.otpType] || 'Use the code below to complete your request.';
