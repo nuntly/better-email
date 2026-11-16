@@ -48,6 +48,13 @@ describe('DefaultTemplateRenderer', () => {
     expect(result.text).toContain('123456');
   });
 
+  it('renders verification-otp for a change-email OTP with its own subject', async () => {
+    const result = await renderer.render({ type: 'verification-otp', email: 'alice@example.com', otp: '654321', otpType: 'change-email' });
+    expect(result.subject).toBe('Confirm your email change');
+    expect(result.html).toContain('654321');
+    expect(result.text).toContain('654321');
+  });
+
   it('renders organization-invitation', async () => {
     const result = await renderer.render({
       type: 'organization-invitation',

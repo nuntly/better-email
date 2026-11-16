@@ -1,3 +1,4 @@
+import type { Nuntly } from '@nuntly/sdk';
 import type { EmailMessage, EmailProvider } from '../types';
 
 export interface NuntlyProviderOptions {
@@ -7,12 +8,14 @@ export interface NuntlyProviderOptions {
   from: string;
   /** Override the Nuntly API base URL. Defaults to `https://api.nuntly.com`. */
   baseUrl?: string;
-  /** Request timeout in milliseconds. Defaults to `30_000` (30 s). */
+  /** Timeout of each attempt in milliseconds. Defaults to `30_000` (30 s). */
   timeout?: number;
 }
 
 /**
- * Sends emails via the Nuntly REST API.
+ * Sends emails with the official `@nuntly/sdk` (an optional peer dependency),
+ * which retries transient failures and reuses one idempotency key across the
+ * retries of a send.
  *
  * ```ts
  * const provider = new NuntlyProvider({
@@ -22,45 +25,41 @@ export interface NuntlyProviderOptions {
  * ```
  */
 export class NuntlyProvider implements EmailProvider {
-  private apiKey: string;
-  private from: string;
-  private baseUrl: string;
-  private timeout: number;
+  private options: NuntlyProviderOptions;
+  private client?: Nuntly;
 
   constructor(options: NuntlyProviderOptions) {
-    this.apiKey = options.apiKey;
-    this.from = options.from;
-    this.baseUrl = options.baseUrl ?? 'https://api.nuntly.com';
-    this.timeout = options.timeout ?? 30_000;
+    this.options = options;
   }
 
   async send(message: EmailMessage): Promise<{ messageId?: string }> {
-    const response = await fetch(`${this.baseUrl}/emails`, {
-      method: 'POST',
+    const client = this.client ?? (this.client = await this.createClient());
+    const email = await client.emails.send({
+      from: this.options.from,
+      to: message.to,
+      subject: message.subject,
+      html: message.html,
+      text: message.text,
+      tags: message.tags,
       headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${this.apiKey}`,
+        'X-Entity-Ref-ID': crypto.randomUUID(),
       },
-      body: JSON.stringify({
-        from: this.from,
-        to: message.to,
-        subject: message.subject,
-        html: message.html,
-        text: message.text,
-        tags: message.tags,
-        headers: {
-          'X-Entity-Ref-ID': crypto.randomUUID(),
-        },
-      }),
-      signal: AbortSignal.timeout(this.timeout),
     });
+    return { messageId: email.id };
+  }
 
-    if (!response.ok) {
-      const body = await response.text().catch(() => '');
-      throw new Error(`Nuntly API error (${response.status}): ${body}`);
+  // Imported on first send so the SDK stays an optional peer dependency.
+  private async createClient(): Promise<Nuntly> {
+    let sdk: typeof import('@nuntly/sdk');
+    try {
+      sdk = await import('@nuntly/sdk');
+    } catch (cause) {
+      throw new Error('NuntlyProvider requires @nuntly/sdk. Install it with `npm install @nuntly/sdk`.', { cause });
     }
-
-    const data = await response.json().catch(() => ({})) as Record<string, unknown>;
-    return { messageId: typeof data.id === 'string' ? data.id : undefined };
+    return new sdk.Nuntly({
+      apiKey: this.options.apiKey,
+      baseUrl: this.options.baseUrl ?? 'https://api.nuntly.com',
+      timeout: this.options.timeout ?? 30_000,
+    });
   }
 }
