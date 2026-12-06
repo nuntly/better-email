@@ -35,3 +35,39 @@ jobs:
 
       - name: Build package
         run: pnpm --filter better-email build
+
+  demo:
+    name: Demo build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build package
+        run: pnpm --filter better-email build
+
+      - name: Build demo
+        run: pnpm --filter better-email-demo build
+        env:
+          # Placeholders: the build loads the auth config but sends no email.
+          NUNTLY_API_KEY: ntly_placeholder
+          EMAIL_FROM: noreply@demo.example.com
+          BETTER_AUTH_SECRET: placeholder-secret-for-the-ci-build-only
+          BETTER_AUTH_URL: http://localhost:3100
+          ENABLE_MAGIC_LINK: 'true'
+          ENABLE_EMAIL_OTP: 'true'
+          NEXT_PUBLIC_ENABLE_MAGIC_LINK: 'true'
+          NEXT_PUBLIC_ENABLE_EMAIL_OTP: 'true'
