@@ -26,14 +26,13 @@ export interface NuntlyProviderOptions {
  */
 export class NuntlyProvider implements EmailProvider {
   private options: NuntlyProviderOptions;
-  private client?: Nuntly;
 
   constructor(options: NuntlyProviderOptions) {
     this.options = options;
   }
 
   async send(message: EmailMessage): Promise<{ messageId?: string }> {
-    const client = this.client ?? (this.client = await this.createClient());
+    const client = await this.createClient();
     const email = await client.emails.send({
       from: this.options.from,
       to: message.to,
