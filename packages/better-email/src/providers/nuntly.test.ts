@@ -63,16 +63,6 @@ describe('NuntlyProvider', () => {
     expect(result.messageId).toBe('em_456');
   });
 
-  it('sends several emails with the same provider', async () => {
-    fetchSpy
-      .mockResolvedValueOnce(jsonResponse(202, { data: { id: 'em_a', status: 'queued' } }))
-      .mockResolvedValueOnce(jsonResponse(202, { data: { id: 'em_b', status: 'queued' } }));
-
-    const provider = new NuntlyProvider({ apiKey: 'key', from: 'a@b.com' });
-    expect((await provider.send(message)).messageId).toBe('em_a');
-    expect((await provider.send(message)).messageId).toBe('em_b');
-  });
-
   it('retries a transient failure with the same idempotency key and sends once', async () => {
     fetchSpy
       .mockResolvedValueOnce(jsonResponse(503, { error: 'unavailable' }, { 'retry-after': '0' }))

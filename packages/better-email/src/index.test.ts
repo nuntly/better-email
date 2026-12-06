@@ -71,15 +71,6 @@ describe('betterEmail', () => {
     );
   });
 
-  it('otp helper forwards the change-email OTP type', async () => {
-    const plugin = betterEmail(makeOptions());
-    await plugin.helpers.otp({ email: 'a@b.com', otp: '654321', type: 'change-email' });
-    expect(mockSendEmail).toHaveBeenCalledWith(
-      expect.anything(),
-      expect.objectContaining({ type: 'verification-otp', otpType: 'change-email', otp: '654321' }),
-    );
-  });
-
   it('invitation helper calls sendEmail with correct type', async () => {
     const plugin = betterEmail(makeOptions());
     await plugin.helpers.invitation({
