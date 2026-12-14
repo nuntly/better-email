@@ -39,9 +39,7 @@ jobs:
       - name: Build package
         run: pnpm --filter better-email build
 
+      # Trusted publishing (OIDC) needs npm 11.5.1+, Node 22 ships npm 10.
       - name: Publish to npm
-        run: |
-          cd packages/better-email
-          pnpm publish --access public --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        working-directory: packages/better-email
+        run: npx -y npm@latest publish --provenance --access public
