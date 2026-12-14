@@ -1,6 +1,14 @@
 # Changelog
 
-## 2.0.0 (2026-12-06)
+## 2.0.1 (2026-12-14)
+
+First 2.0 release on npm. Version 2.0.0 was tagged but never published, so 2.0.1 ships the 2.0.0 changes below unchanged.
+
+### Changed
+
+- The package is published with npm trusted publishing and carries a provenance statement.
+
+## 2.0.0 (2026-12-06, not published to npm)
 
 ### Breaking changes
 
